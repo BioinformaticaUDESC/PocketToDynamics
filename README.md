@@ -129,6 +129,8 @@ cofactors and charge assumptions; default parameterization is not general suppor
 for metals, covalent ligands or arbitrary cofactors. Start a fresh checkout for a
 new input set to prevent unrelated previous job artifacts from being reused.
 
+See the complete [parameter reference](docs/PARAMETERS.md) for meanings, units and constraints.
+
 ## Parameters and independent modules
 
 Edit scientific YAMLs before a new run. Obsolete per-descriptor switches, backend fallback labels, version expectations and duplicate dynamics settings were removed because they did not control execution:

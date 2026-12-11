@@ -93,7 +93,6 @@ production:
   nstxout_compressed: 5000
   nstenergy: 1000
   nstlog: 1000
-  nstcheckpoint: 5000
 
   ntmpi: 1
   ntomp: 8
@@ -108,7 +107,6 @@ production_fixture:
   nstxout_compressed: 500
   nstenergy: 100
   nstlog: 100
-  nstcheckpoint: 500
 
 trajectory_preprocessing:
 
