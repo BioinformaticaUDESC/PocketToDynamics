@@ -23,4 +23,3 @@ vina:
 execution:
   resume: true
   overwrite: false
-  max_attempts: 2
