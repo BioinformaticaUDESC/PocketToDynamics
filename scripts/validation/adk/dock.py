@@ -2,6 +2,9 @@
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import subprocess,json,time,hashlib,sys,platform
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from p2d_config import executable
 import argparse
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--root',type=Path,required=True);args=parser.parse_args();root=args.root.resolve();root.mkdir(parents=True,exist_ok=True);
 prep=root/'prepared';out=root/'docking'
@@ -9,11 +12,11 @@ if out.exists() and any(out.iterdir()):
  raise SystemExit('Refusing to overwrite an existing docking attempt. Use a fresh --root.')
 out.mkdir(exist_ok=True)
 p=json.loads((prep/'preparation.json').read_text())
-plan={'receptors':['1AKE','4AKE'],'seeds':[20261007,20261008,20261009],'exhaustiveness':8,'num_modes':9,'energy_range':4,'cpu_per_run':2,'parallel_runs':6,'criterion':'Project criterion: symmetry-aware heavy-atom RMSD <= 2.0 angstrom without ligand superposition; top-ranked and best-returned evaluated separately. For 4AKE RMSD is descriptive only.','vina_version':subprocess.check_output(['/usr/bin/vina','--version'],text=True).strip(),'python':sys.version,'platform':platform.platform(),'input_sha256':{q.name:hashlib.sha256(q.read_bytes()).hexdigest() for q in prep.iterdir() if q.suffix in ('.sdf','.pdbqt','.json')}}
+plan={'receptors':['1AKE','4AKE'],'seeds':[20261007,20261008,20261009],'exhaustiveness':8,'num_modes':9,'energy_range':4,'cpu_per_run':2,'parallel_runs':6,'criterion':'Project criterion: symmetry-aware heavy-atom RMSD <= 2.0 angstrom without ligand superposition; top-ranked and best-returned evaluated separately. For 4AKE RMSD is descriptive only.','vina_version':subprocess.check_output([executable('vina'),'--version'],text=True).strip(),'python':sys.version,'platform':platform.platform(),'input_sha256':{q.name:hashlib.sha256(q.read_bytes()).hexdigest() for q in prep.iterdir() if q.suffix in ('.sdf','.pdbqt','.json')}}
 (root/'protocol.json').write_text(json.dumps(plan,indent=2)+'\n')
 def run(job):
  rec,seed=job;dest=out/f'{rec}_{seed}';dest.mkdir(exist_ok=False)
- cmd=['/usr/bin/vina','--receptor',str(prep/f'{rec}.pdbqt'),'--ligand',str(prep/'ligand.pdbqt'),'--out',str(dest/'poses.pdbqt'),'--cpu','2','--seed',str(seed),'--exhaustiveness','8','--num_modes','9','--energy_range','4']
+ cmd=[executable('vina'),'--receptor',str(prep/f'{rec}.pdbqt'),'--ligand',str(prep/'ligand.pdbqt'),'--out',str(dest/'poses.pdbqt'),'--cpu','2','--seed',str(seed),'--exhaustiveness','8','--num_modes','9','--energy_range','4']
  for key,values in [('center',p['box_center_angstrom']),('size',p['box_size_angstrom'])]:
   for axis,val in zip('xyz',values):cmd.extend([f'--{key}_{axis}',str(val)])
  start=time.monotonic()

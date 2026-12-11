@@ -1,10 +1,13 @@
-#!/usr/bin/env python3
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from p2d_config import ROOT, HEAVY
 
 from pathlib import Path
 import csv
 import sys
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 POCKETS = (
     ROOT /

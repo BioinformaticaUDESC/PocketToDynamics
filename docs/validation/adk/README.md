@@ -16,7 +16,7 @@ This is a known-site pose-recovery pilot, separate from the M01–M21 ethanol in
 
 ## Reproduction
 
-Use the `pocket2dynamics` environment described in `config/environment.yml`, with Vina installed at `/usr/bin/vina`. The recorded run used RDKit 2026.09.1 and Meeko 0.8.0. A fresh output directory is required; existing calculations are not overwritten.
+Use the `pocket2dynamics` environment described in `config/environment.yml`, with Vina on PATH or configured once through `scripts/setup.py --tool vina=/path/to/vina`. The recorded run used RDKit 2026.09.1 and Meeko 0.8.0. A fresh output directory is required; existing calculations are not overwritten.
 
 ```bash
 python scripts/validation/adk/fetch.py --root work/adk_pilot

@@ -7,7 +7,7 @@ import json
 import hashlib
 import sys
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 NORMALIZED = ROOT / "work/normalized"
 POCKET_ROOT = ROOT / "work/pockets"

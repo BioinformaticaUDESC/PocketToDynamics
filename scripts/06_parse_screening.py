@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 RAW_ROOT = ROOT / "work" / "screening" / "raw"
 PARSED_ROOT = ROOT / "work" / "parsed"

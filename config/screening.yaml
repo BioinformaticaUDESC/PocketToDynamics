@@ -1,21 +1,13 @@
 screening:
   default_engine: vina
 
+# Executable locations are resolved from config/local.yaml or PATH.
 engines:
-  vina:
-    executable: "/usr/bin/vina"
-    expected_version: "1.2.5"
+  vina: {}
 
-  gnina:
-    executable: "/home/juan/bin/gnina"
-    expected_version: "1.0"
-
+# M05B uses Meeko; Open Babel is used by selected-pose reconstruction (M10C).
 preparation:
-  preferred_backend: meeko
-  fallback_backend: openbabel
-
-  openbabel:
-    executable: "/usr/bin/obabel"
+  openbabel: {}
 
 box:
   size_x: 20.0

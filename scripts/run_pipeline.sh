@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$HOME/PocketToDynamics"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 exec "${P2D_PYTHON:-python}" scripts/run_pipeline.py "$@"

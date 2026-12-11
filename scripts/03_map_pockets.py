@@ -9,19 +9,20 @@ import shutil
 import subprocess
 import sys
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 RECEPTOR_DIR = ROOT / "work/normalized/receptors"
 OUT_ROOT = ROOT / "work/pockets"
 LOG_DIR = ROOT / "logs"
 
-SCORE_THRESHOLD = 0.10
-SPATIAL_CUTOFF = 8.0
-MIN_RESIDUES = 3
+POCKET_CONFIG = load_config("config.yaml").get("pockets", {})
+SCORE_THRESHOLD = float(POCKET_CONFIG.get("score_threshold", 0.10))
+SPATIAL_CUTOFF = float(POCKET_CONFIG.get("spatial_cutoff_angstrom", 8.0))
+MIN_RESIDUES = int(POCKET_CONFIG.get("min_residues", 3))
 
 
 def find_concavity():
-    return shutil.which("concavity")
+    return shutil.which(executable("concavity"))
 
 
 def distance(a, b):
@@ -267,9 +268,11 @@ def process_receptor(
         if old.is_file():
             old.unlink()
 
+    # ConCavity uses fixed-length path buffers; pass a short local basename.
+    shutil.copy2(receptor, target_dir / receptor.name)
     cmd = [
         concavity_bin,
-        str(receptor.resolve()),
+        receptor.name,
         "concavity",
     ]
 

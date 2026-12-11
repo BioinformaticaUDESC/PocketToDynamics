@@ -1,6 +1,10 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from p2d_config import ROOT, HEAVY
 import importlib.util,sys,json,tempfile
 from pathlib import Path
-ROOT=Path.home()/'PocketToDynamics'
+from p2d_config import ROOT, HEAVY, load_config, executable
 sys.path.insert(0,str(ROOT/'scripts'))
 def module(name):
     spec=importlib.util.spec_from_file_location('tested',str(ROOT/'scripts'/(name+'.py')));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m

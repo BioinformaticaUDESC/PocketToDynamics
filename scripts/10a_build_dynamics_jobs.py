@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 CONFIG = ROOT / "config/dynamics.yaml"
 
@@ -83,9 +83,7 @@ def load_tsv(path: Path):
 
 def main():
 
-    cfg = yaml.safe_load(
-        CONFIG.read_text()
-    )
+    cfg = load_config(CONFIG)
 
     promoted = load_tsv(
         PROMOTED

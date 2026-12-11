@@ -12,7 +12,7 @@ from pathlib import Path
 import yaml
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 INPUT = ROOT / "work/parsed/task_summary.tsv"
 CONFIG = ROOT / "config/ranking.yaml"
@@ -96,9 +96,7 @@ def main():
 
         sys.exit(1)
 
-    cfg = yaml.safe_load(
-        CONFIG.read_text()
-    )
+    cfg = load_config(CONFIG)
 
     hit_threshold = float(
         cfg["ranking"][

@@ -6,7 +6,7 @@ import json
 import shutil
 import subprocess
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 OUT_DIR = ROOT / "work/screening"
 LOG_DIR = ROOT / "logs"
@@ -49,7 +49,7 @@ TOOLS = {
 
 def first_executable(names):
     for name in names:
-        path = shutil.which(name)
+        path = shutil.which(executable(name))
 
         if path:
             return path
@@ -141,13 +141,14 @@ def main():
             ]["available"],
     }
 
-    if engines:
+    selected = load_config("screening.yaml")["screening"]["default_engine"]
+    if selected in engines:
         status = (
             "PASS_M05_ENGINE_PREFLIGHT"
         )
     else:
         status = (
-            "WARN_M05_NO_SCREENING_ENGINE"
+            "FAIL_M05_SELECTED_ENGINE_MISSING"
         )
 
     summary = {
@@ -260,6 +261,8 @@ def main():
         f"Summary: {SUMMARY_FILE}"
     )
 
+    if selected not in engines:
+        raise SystemExit(1)
 
 if __name__ == "__main__":
     main()

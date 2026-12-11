@@ -3,13 +3,14 @@ name: pocket2dynamics
 channels:
   - conda-forge
   - bioconda
-  - defaults
 
 dependencies:
   - python=3.11
+  - ambertools=25.3
+  - gromacs=2026.3=nompi_*
   - pip
   - rdkit
-  - numpy>=1.26
+  - numpy>=1.26,<3
   - matplotlib
   - parmed
   - scipy

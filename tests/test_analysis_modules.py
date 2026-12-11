@@ -1,4 +1,7 @@
-#!/usr/bin/env python3
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from p2d_config import ROOT, HEAVY
 """Numerical fixture QC, run after each module before advancing."""
 import sys
 from pathlib import Path

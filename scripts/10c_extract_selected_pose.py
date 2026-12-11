@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 DEFAULT_MANIFEST = (
     ROOT /
@@ -30,7 +30,7 @@ DEFAULT_LOG = (
     "logs/M10C_pose_extraction.log"
 )
 
-OBABEL = Path("/usr/bin/obabel")
+OBABEL = Path(executable("obabel"))
 
 
 def sha256(path: Path) -> str:

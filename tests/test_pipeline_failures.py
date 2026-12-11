@@ -1,8 +1,11 @@
-#!/usr/bin/env python3
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from p2d_config import ROOT, HEAVY
 """Adversarial fixtures: corrupt outputs, invalid candidates, missing manifests, trajectory gaps."""
 import sys,importlib.util,tempfile,json,subprocess
 from pathlib import Path
-ROOT=Path.home()/'PocketToDynamics';sys.path.insert(0,str(ROOT/'scripts'))
+from p2d_config import ROOT, HEAVY, load_config, executable;sys.path.insert(0,str(ROOT/'scripts'))
 from p2d_analysis import *
 
 def load(name):

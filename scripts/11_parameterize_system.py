@@ -15,7 +15,7 @@ import yaml
 import parmed as pmd
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 CONFIG = ROOT / "config/dynamics.yaml"
 
@@ -201,9 +201,7 @@ def main():
 
     args = parser.parse_args()
 
-    cfg = yaml.safe_load(
-        CONFIG.read_text()
-    )
+    cfg = load_config(CONFIG)
 
     pcfg = cfg["parameterization"]
 

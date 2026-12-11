@@ -16,19 +16,14 @@ from pathlib import Path
 import yaml
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 CONFIG = (
     ROOT /
     "config/dynamics.yaml"
 )
 
-DEFAULT_INPUT = Path(
-    "/mnt/labio-fast-disk/"
-    "PocketToDynamics/dynamics/"
-    "equilibrated/"
-    "equilibration_manifest.tsv"
-)
+DEFAULT_INPUT = (HEAVY / 'equilibrated/equilibration_manifest.tsv')
 
 DEFAULT_LOG = (
     ROOT /
@@ -276,9 +271,7 @@ def main():
 
     args = parser.parse_args()
 
-    cfg = yaml.safe_load(
-        CONFIG.read_text()
-    )
+    cfg = load_config(CONFIG)
 
     pcfg = dict(
         cfg["production"]

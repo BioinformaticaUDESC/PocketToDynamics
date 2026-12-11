@@ -2,20 +2,13 @@ project:
   name: "PocketToDynamics"
   version: "0.1.0"
 
-paths:
-  root: "~/PocketToDynamics"
-  receptors: "input/receptors"
-  ligands: "input/ligands"
-  metadata: "input/metadata"
-  work: "work"
-  results: "results"
-  logs: "logs"
-  manifest: "manifest"
-
-workflow:
-  overwrite: false
-  resume: true
-  strict_qc: true
+# Repository layout is derived from the script location.
+# Machine settings belong only in config/local.yaml (see scripts/setup.py).
 
 # Executable module order is defined in scripts/p2d_steps.py (M01–M21).
 # This project config does not disable individual orchestration steps.
+
+pockets:
+  score_threshold: 0.10
+  spatial_cutoff_angstrom: 8.0
+  min_residues: 3

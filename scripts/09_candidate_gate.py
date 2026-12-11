@@ -12,7 +12,7 @@ from pathlib import Path
 import yaml
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 CONFIG = ROOT / "config/candidate_gate.yaml"
 
@@ -83,9 +83,7 @@ def main():
 
         sys.exit(1)
 
-    cfg = yaml.safe_load(
-        CONFIG.read_text()
-    )
+    cfg = load_config(CONFIG)
 
     gate = cfg["candidate_gate"]
 
