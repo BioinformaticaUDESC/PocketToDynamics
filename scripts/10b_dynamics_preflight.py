@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 OUT = (
     ROOT /
@@ -21,35 +21,7 @@ LOG = (
 )
 
 
-EXPECTED = {
-    "gmx":
-        "/mnt/labio-fast-disk/"
-        "conda-envs/p2d-md/bin/gmx",
-
-    "antechamber":
-        str(
-            Path.home() /
-            "amber/ambertools25/bin/"
-            "antechamber"
-        ),
-
-    "parmchk2":
-        str(
-            Path.home() /
-            "amber/ambertools25/bin/"
-            "parmchk2"
-        ),
-
-    "tleap":
-        str(
-            Path.home() /
-            "amber/ambertools25/bin/"
-            "tleap"
-        ),
-
-    "obabel":
-        "/usr/bin/obabel",
-}
+EXPECTED = {name: executable(name) for name in ("gmx", "antechamber", "parmchk2", "tleap", "obabel", "MMPBSA.py", "ante-MMPBSA.py")}
 
 
 def version(
@@ -96,6 +68,7 @@ def main():
         exist_ok=True,
     )
 
+    LOG.parent.mkdir(parents=True, exist_ok=True)
     records = {}
 
     missing = []
@@ -107,9 +80,7 @@ def main():
         path = Path(configured)
 
         found = (
-            path.exists()
-            and
-            path.is_file()
+            shutil.which(configured) is not None
         )
 
         records[name] = {

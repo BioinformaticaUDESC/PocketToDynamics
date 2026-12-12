@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 CONFIG = ROOT / "config" / "screening.yaml"
 
@@ -74,11 +74,9 @@ def load_tsv(path: Path):
         )
 
 
-def load_config():
+def screening_config():
 
-    with CONFIG.open() as f:
-
-        return yaml.safe_load(f)
+    return load_config(CONFIG)
 
 
 def get_prepared_lookup(rows):
@@ -137,8 +135,10 @@ def valid_existing_task(
 
 def main():
 
-    cfg = load_config()
+    cfg = screening_config()
 
+    if cfg["screening"]["default_engine"] != "vina":
+        raise ValueError("Only the Vina execution backend is implemented")
     vina_cfg = cfg["vina"]
     box_cfg = cfg["box"]
     engine_cfg = cfg["engines"]["vina"]

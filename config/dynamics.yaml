@@ -1,31 +1,10 @@
-dynamics:
-  engine: gromacs
-
-  promoted_input:
-    file: work/candidates/promoted_candidates.tsv
-
-  source_pose:
-    selection: best_mode
-
-  execution:
-    resume: true
-    overwrite: false
-
-  md:
-    temperature_k: 300
-    pressure_bar: 1.0
-    timestep_ps: 0.002
-
-  outputs:
-    job_root: work/dynamics/jobs
-
+# GROMACS is the implemented MD engine. Early-stage manifests have fixed paths.
 parameterization:
-  ambertools_root: /home/juan/amber/ambertools25
+
   protein_forcefield: ff19SB
   ligand_forcefield: gaff2
   charge_method: bcc
 
-  heavy_output_root: /mnt/labio-fast-disk/PocketToDynamics/dynamics/parameterized
 
 receptor_preparation:
   strip_crystallographic_waters: true
@@ -57,14 +36,12 @@ energy_minimization:
   rvdw_nm: 1.0
   coulombtype: PME
 
-  gmx_executable: /mnt/labio-fast-disk/conda-envs/p2d-md/bin/gmx
   ntmpi: 1
   ntomp: 8
 
-  heavy_output_root: /mnt/labio-fast-disk/PocketToDynamics/dynamics/minimized
 
 equilibration:
-  gmx_executable: /mnt/labio-fast-disk/conda-envs/p2d-md/bin/gmx
+
 
   temperature_k: 300.0
   pressure_bar: 1.0
@@ -93,10 +70,9 @@ equilibration:
   ntmpi: 1
   ntomp: 8
 
-  heavy_output_root: /mnt/labio-fast-disk/PocketToDynamics/dynamics/equilibrated
 
 production:
-  gmx_executable: /mnt/labio-fast-disk/conda-envs/p2d-md/bin/gmx
+
 
   timestep_ps: 0.002
   total_duration_ps: 100000.0
@@ -117,14 +93,12 @@ production:
   nstxout_compressed: 5000
   nstenergy: 1000
   nstlog: 1000
-  nstcheckpoint: 5000
 
   ntmpi: 1
   ntomp: 8
 
   resume: true
 
-  heavy_output_root: /mnt/labio-fast-disk/PocketToDynamics/dynamics/production
 
 production_fixture:
   total_duration_ps: 20.0
@@ -133,10 +107,9 @@ production_fixture:
   nstxout_compressed: 500
   nstenergy: 100
   nstlog: 100
-  nstcheckpoint: 500
 
 trajectory_preprocessing:
-  gmx_executable: /mnt/labio-fast-disk/conda-envs/p2d-md/bin/gmx
+
 
   ligand_resnames:
     - LIG
@@ -147,13 +120,12 @@ trajectory_preprocessing:
   fit_group: Backbone
   output_group: System
 
-  heavy_output_root: /mnt/labio-fast-disk/PocketToDynamics/dynamics/preprocessed
 
 analysis:
   contact_cutoff_nm: 0.45
 
 energetics:
-  amber_root: /home/juan/amber/ambertools25
+
   igb: 5
   saltcon: 0.15
   start_frame: 1
@@ -161,8 +133,8 @@ energetics:
   max_frames: 100
   fixture_interval: 10
   fixture_max_frames: 3
-  minimized_root: /mnt/labio-fast-disk/PocketToDynamics/dynamics/minimized
-  minimized_fixture_root: /mnt/labio-fast-disk/PocketToDynamics/dynamics/minimized_fixture
+
+
 
 pca:
   stride: 1

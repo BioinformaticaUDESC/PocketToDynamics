@@ -7,7 +7,7 @@ import json
 import platform
 import sys
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 REQUIRED_DIRS = [
     "config",

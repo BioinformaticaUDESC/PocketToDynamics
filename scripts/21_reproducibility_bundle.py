@@ -21,6 +21,7 @@ def worker(row,out,cfg,args):
             files.add(path.resolve())
     tracked=subprocess.check_output(['git','ls-files'],cwd=ROOT,text=True).splitlines()
     for p in tracked: include(ROOT/p)
+    include(ROOT/'config/local.yaml')
     for path,data in manifests:
         include(path)
         for p in data['artifact_hashes']: include(p)
@@ -32,7 +33,7 @@ def worker(row,out,cfg,args):
         for p in (HEAVY/(stage+suffix)/job).rglob('*'): include(p)
     for folder in ['input','work','manifest','logs']:
         for p in (ROOT/folder).rglob('*'):
-            if 'history' not in p.parts and not p.name.startswith('M21_') and p.name!='STATUS.tsv' and p.name!='STATUS_fixture.tsv': include(p)
+            if not p.is_relative_to(HEAVY) and 'history' not in p.parts and not p.name.startswith('M21_') and p.name!='STATUS.tsv' and p.name!='STATUS_fixture.tsv': include(p)
     def relative(path):
         if path.is_relative_to(ROOT): return 'repository/'+str(path.relative_to(ROOT))
         if path.is_relative_to(HEAVY): return 'heavy/'+str(path.relative_to(HEAVY))
@@ -49,7 +50,7 @@ def worker(row,out,cfg,args):
     report+='Modules M15–M20 have verified artifact hashes and PASS status. Coordinates, topologies, selected energetic frames, figures, tables, commands, configs and source are included.\n\n'
     for _,data in reversed(manifests):
         report+=f'## M{data["module"]}\n\n```json\n{json.dumps({k:v for k,v in data["details"].items() if k not in {"indices","gromacs_version","sampling"}},indent=2)}\n```\n\n'
-    report+='## Verification and replay\n\nExtract the archive, then run `python bundle/verify_bundle.py` from its extracted root. The verifier checks every inventory entry. `repository/` contains the source and `heavy/` contains heavy artifacts. Original absolute paths are recorded in inventory.json. Replaying uses the documented ~/PocketToDynamics and /mnt/labio-fast-disk layout; relocate with an explicit path migration, not a blind textual replacement. See repository/README.md for commands. Binaries and conda environments are not embedded; versions and dependency specifications are included.\n'
+    report+='## Verification and replay\n\nExtract the archive, then run `python bundle/verify_bundle.py` from its extracted root. The verifier checks every inventory entry. `repository/` contains the source and `heavy/` contains heavy artifacts. Original absolute paths are recorded in inventory.json. For a new run, configure config/local.yaml and use a fresh workspace. Archived manifests retain original absolute paths for provenance; archive verification is portable, resuming archived jobs after relocation is not supported. See repository/README.md for commands. Binaries and conda environments are not embedded; versions and dependency specifications are included.\n'
     (out/'report.md').write_text(report)
     verifier='''from pathlib import Path
 import hashlib,json

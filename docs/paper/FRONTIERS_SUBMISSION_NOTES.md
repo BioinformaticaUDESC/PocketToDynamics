@@ -1,3 +1,5 @@
+> Historical preparation notes. Superseded by the revised manuscript and `docs/REVISION_VALIDATION.md`; not a current submission checklist.
+
 # Frontiers in Bioinformatics submission notes
 
 Target collection: **Volume II: Methods, Tools and Algorithms in Evolutionary Bioinformatics**.

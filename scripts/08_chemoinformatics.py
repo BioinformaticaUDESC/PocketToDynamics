@@ -16,7 +16,7 @@ from rdkit.Chem import Lipinski
 from rdkit.Chem import rdMolDescriptors
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 CONFIG = (
     ROOT /
@@ -284,9 +284,7 @@ def main():
 
         sys.exit(1)
 
-    cfg = yaml.safe_load(
-        CONFIG.read_text()
-    )
+    cfg = load_config(CONFIG)
 
     reject_zero = bool(
         cfg[

@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,csv
 from p2d_steps import STEPS,log_name
-ROOT=Path.home()/'PocketToDynamics'
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--profile',choices=['production','fixture'],default='production');a=p.parse_args()

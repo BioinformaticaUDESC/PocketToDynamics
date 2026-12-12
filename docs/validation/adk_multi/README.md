@@ -8,4 +8,19 @@ The coordinate model and ligand dictionary were retrieved from RCSB PDB (8RJ4, r
 
 Results: top-ranked pose recovery was 6/6; RMSD range 0.622–0.637 Å; mean 0.628 Å (sample SD 0.006 Å). These are repeated searches of two known sites in a single protein, not six independent targets or a prospective docking benchmark. No affinity or biological activity is inferred.
 
-The PDB coordinates and CCD chemical component data are attributed to the wwPDB/RCSB PDB; consult their current data-use terms. The repository license status remains unresolved.
+The PDB coordinates and CCD chemical component data are attributed to the wwPDB/RCSB PDB; consult their current data-use terms. The workflow source is distributed under the repository MIT license; reference data retain their own terms.
+
+## Reproduction
+
+Install the stack in the root README and configure Vina through scripts/setup.py.
+Use a fresh output root, separate from archived results:
+
+```bash
+python scripts/validation/adk_multi/fetch.py --root work/adp_pilot
+python scripts/validation/adk_multi/prepare.py --root work/adp_pilot
+python scripts/validation/adk_multi/dock.py --root work/adp_pilot
+python scripts/validation/adk_multi/analyze.py --root work/adp_pilot --output work/adp_pilot/report
+```
+
+These commands are the reproduction route; the December revision did not rerun
+the ADP pilot. Historical output hashes and values remain unchanged.

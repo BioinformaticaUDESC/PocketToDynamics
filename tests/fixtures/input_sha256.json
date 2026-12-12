@@ -1,0 +1,6 @@
+{
+  "receptors/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "receptors/test_receptor.pdb": "ff798ee8791878eb58bac1c6bed32042f51b455512ac93b50bda8fa0ff0e7f78",
+  "ligands/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ligands/test_ligand.sdf": "f92ac56b712fdf00dd1081a988a99388e0dea603ca6f57abcea128be83c3d204"
+}

@@ -1,8 +1,11 @@
-#!/usr/bin/env python3
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from p2d_config import ROOT, HEAVY
 """Real fixture-only checkpoint resume and completed-segment reuse regression."""
 from pathlib import Path
 import subprocess,sys,json,hashlib
-ROOT=Path.home()/'PocketToDynamics';HEAVY=Path('/mnt/labio-fast-disk/PocketToDynamics/dynamics')
+from p2d_config import ROOT, HEAVY, load_config, executable;
 job=HEAVY/'production_fixture/MDTEST_a5b7f2f48479'
 command=[sys.executable,str(ROOT/'scripts/14_production_md.py'),'--profile','fixture','--manifest',str(HEAVY/'equilibrated_fixture/equilibration_manifest.tsv'),'--output-root',str(HEAVY/'production_fixture'),'--log',str(ROOT/'logs/M14_resume_test.log')]
 first=subprocess.run(command,capture_output=True,text=True,cwd=ROOT)

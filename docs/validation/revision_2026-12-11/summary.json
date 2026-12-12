@@ -1,0 +1,20 @@
+{
+  "clean_fixture": {
+    "status": "PASS",
+    "counts": {
+      "PASS": 24,
+      "SKIP": 1
+    },
+    "sum_module_seconds": 669.686,
+    "commit": "24fc5853c4eb24285fdd0b66415f53b8097a5534"
+  },
+  "clean_production": {
+    "status": "PASS",
+    "counts": {
+      "PASS": 12,
+      "SKIP": 13
+    },
+    "sum_module_seconds": 9.87,
+    "commit": "24fc5853c4eb24285fdd0b66415f53b8097a5534"
+  }
+}

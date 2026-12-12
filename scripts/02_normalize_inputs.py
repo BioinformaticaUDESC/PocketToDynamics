@@ -9,7 +9,7 @@ import re
 import shutil
 import sys
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 INPUT_RECEPTORS = ROOT / "input/receptors"
 INPUT_LIGANDS = ROOT / "input/ligands"
@@ -21,8 +21,8 @@ OUT_LIGANDS = OUT_ROOT / "ligands"
 LOG_DIR = ROOT / "logs"
 MANIFEST_DIR = ROOT / "manifest"
 
-SUPPORTED_RECEPTORS = {".pdb", ".cif", ".mmcif"}
-SUPPORTED_LIGANDS = {".sdf", ".mol2", ".pdb", ".smi", ".smiles"}
+SUPPORTED_RECEPTORS = {".pdb"}
+SUPPORTED_LIGANDS = {".sdf"}
 
 def sha256_file(path, block_size=1024 * 1024):
     h = hashlib.sha256()
@@ -121,6 +121,12 @@ def write_tsv(records, path):
             writer.writerow(row)
 
 def main():
+    from validate_inputs import validate_inputs
+    validate_inputs(ROOT)
+    # Archive stale normalized inputs rather than mixing old and current jobs.
+    import time
+    if OUT_ROOT.exists():
+        OUT_ROOT.rename(OUT_ROOT.with_name("normalized.previous-" + str(time.time_ns())))
 
     OUT_RECEPTORS.mkdir(parents=True, exist_ok=True)
     OUT_LIGANDS.mkdir(parents=True, exist_ok=True)

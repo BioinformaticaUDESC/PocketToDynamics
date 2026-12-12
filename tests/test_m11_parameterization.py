@@ -1,16 +1,14 @@
-#!/usr/bin/env python3
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from p2d_config import ROOT, HEAVY
 
 import json
 from pathlib import Path
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
-JOB = Path(
-    "/mnt/labio-fast-disk/"
-    "PocketToDynamics/dynamics/"
-    "parameterized_fixture/"
-    "MDTEST_a5b7f2f48479"
-)
+JOB = (HEAVY / 'parameterized_fixture/MDTEST_a5b7f2f48479')
 
 manifest = (
     JOB /

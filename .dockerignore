@@ -1,0 +1,8 @@
+work
+logs
+results
+input
+manifest
+config/local.yaml
+**/__pycache__
+*.zip

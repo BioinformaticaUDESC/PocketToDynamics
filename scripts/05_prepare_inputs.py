@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-ROOT = Path.home() / "PocketToDynamics"
+from p2d_config import ROOT, HEAVY, load_config, executable
 
 NORMALIZED = ROOT / "work" / "normalized"
 
@@ -28,8 +28,8 @@ MANIFEST_TSV = OUT_ROOT / "preparation_manifest.tsv"
 SUMMARY_JSON = OUT_ROOT / "preparation_summary.json"
 MODULE_LOG = ROOT / "logs" / "M05_prepare_inputs.log"
 
-MEEKO_REC = shutil.which("mk_prepare_receptor.py")
-MEEKO_LIG = shutil.which("mk_prepare_ligand.py")
+MEEKO_REC = shutil.which(executable("mk_prepare_receptor.py"))
+MEEKO_LIG = shutil.which(executable("mk_prepare_ligand.py"))
 
 
 def sha256(path: Path) -> str:

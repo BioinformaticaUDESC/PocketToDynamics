@@ -40,7 +40,7 @@ for name,records in [('poses.csv',rows),('summary.csv',summaries)]:
 plt.rcParams.update({'font.size':11,'axes.spines.top':False,'axes.spines.right':False,'svg.fonttype':'none'})
 fig,axes=plt.subplots(3,1,figsize=(8.5,8),layout='constrained');colors={'1AKE':'#007c91','4AKE':'#b74816'}
 for rec in ['1AKE','4AKE']:
- v=[s for s in summaries if s['receptor']==rec];x=np.arange(3)+(-.08 if rec=='1AKE' else .08)
+ v=[s for s in summaries if s['receptor']==rec];x=np.arange(3)
  for ax,key in zip(axes,['top_score_kcal_mol','top_rmsd_angstrom','best_rmsd_angstrom']):ax.plot(x,[s[key] for s in v],'o-',label=rec,color=colors[rec],lw=1.2);ax.set_xticks(range(3),['20261007','20261008','20261009'],rotation=30);ax.set_xlabel('Search seed')
 axes[0].set_ylabel('Vina score (kcal/mol)');axes[0].set_title('A  Top-ranked score');axes[1].set_ylabel('Heavy-atom RMSD (Å)');axes[1].set_title('B  Top-ranked pose');axes[2].set_ylabel('Heavy-atom RMSD (Å)');axes[2].set_title('C  Best returned pose')
 for ax in axes[1:]:ax.axhline(2,color='#777777',linestyle='--',lw=1,label='2 Å criterion (1AKE only)')

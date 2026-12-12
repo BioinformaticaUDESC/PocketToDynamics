@@ -1,4 +1,4 @@
-"""Shared audited I/O for M15–M21. Paths remain in ~/PocketToDynamics."""
+"""Shared audited I/O for M15–M21. Paths are resolved by p2d_config."""
 from pathlib import Path
 import csv
 import hashlib
@@ -11,8 +11,8 @@ import argparse
 import numpy as np
 import yaml
 
-ROOT = Path.home() / 'PocketToDynamics'
-HEAVY = Path('/mnt/labio-fast-disk/PocketToDynamics/dynamics')
+from p2d_config import ROOT, HEAVY, load_config, executable
+
 NAMES = {15:'preprocessing',16:'analysis',17:'energetics',18:'pca',19:'landscape',20:'interactions',21:'bundle'}
 DIRS = {15:'preprocessed',16:'analyzed',17:'energetics',18:'pca',19:'landscape',20:'interactions',21:'bundles'}
 LOGS = {15:'trajectory_preprocessing',16:'trajectory_analysis',17:'energetics',18:'pca',19:'landscape',20:'interactions',21:'bundle'}
@@ -62,7 +62,7 @@ def verified(path):
 
 def artifact_manifest(out, module, job, inputs, files, details):
     snapshot=out/'config_snapshot.json'
-    write_json(snapshot,yaml.safe_load((ROOT/'config/dynamics.yaml').read_text()))
+    write_json(snapshot,load_config('dynamics.yaml'))
     files=list(files)+[snapshot]
     hashes={str(Path(p).resolve()):sha256(p) for p in files}
     data={'schema_version':1,'module':module,'dynamics_job_id':job,'status':'PASS',
@@ -103,7 +103,7 @@ def run_module(module, worker):
         else:
             if not source.exists(): raise FileNotFoundError(f'Upstream manifest missing: {source}')
             rows=read_table(source)
-        cfg=yaml.safe_load((ROOT/'config/dynamics.yaml').read_text())
+        cfg=load_config('dynamics.yaml')
         seen=set()
         for row in rows:
             job=row['dynamics_job_id']

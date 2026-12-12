@@ -49,3 +49,5 @@ secrets.*
 *.log
 .DS_Store
 *~
+/config/local.yaml
+/fixture_inputs.json
