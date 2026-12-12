@@ -1,0 +1,1 @@
+Figure 1 was supplied by the author in PocketToDynamics_revised.docx on 12 December 2026 and extracted without image alteration. Current figure: workflow.png. workflow_previous.svg is the previous diagram, retained for provenance, and is not the current figure. Scientific pipeline code, settings and numerical results are unchanged.
