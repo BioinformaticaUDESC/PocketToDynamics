@@ -1,0 +1,429 @@
+{
+  "profile": "fixture",
+  "started_utc": "20261211T200704Z",
+  "git_commit": "24fc5853c4eb24285fdd0b66415f53b8097a5534",
+  "steps": [
+    {
+      "module": "M01",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/01_init_project.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.079,
+      "log_sha256": "fdce21534c419163e76edcc65a3401a775d9614da67126b821ef7500ad065c94"
+    },
+    {
+      "module": "M02",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/02_normalize_inputs.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.156,
+      "log_sha256": "7bda2f6b8e95a7fbc00f86ff859840b20b76506fc97a631220fcdfd8325ad53f"
+    },
+    {
+      "module": "M03",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/03_map_pockets.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 2.066,
+      "log_sha256": "c5c50f704124112159196692bc1f683251c6babc1bedb2ff5e0935397b5b951c"
+    },
+    {
+      "module": "M04",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/04_build_job_matrix.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.071,
+      "log_sha256": "c2f058354dcf9783948e6025d046bfa11008218f2f48e3cc36cfdbe4127d0e01",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M05A",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/05_engine_preflight.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.082,
+      "log_sha256": "6e51d1b0a86c9e6a30884c3a88ddd58ad52bbe7cb0b450e1cb1fbe0988c40cc8"
+    },
+    {
+      "module": "M05B",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/05_prepare_inputs.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 4.47,
+      "log_sha256": "105afd73d239697f1ef51e7af41cd871d4bdbd155e9bb909198867f010a289d0"
+    },
+    {
+      "module": "M05C",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/05c_run_screening.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 1.374,
+      "log_sha256": "1d7d3c6838588de79e51ab7f72c3ee00bc64eb550af8d199904ba36c976e2a04"
+    },
+    {
+      "module": "M06",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/06_parse_screening.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.075,
+      "log_sha256": "3c8bd06052767226479e4eae14773915d2d068db9da102a232863bac7d0af847",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M07",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/07_rank_candidates.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.065,
+      "log_sha256": "7b62b364d1e39279773dd52e338c2431eafabed031ee63ad89e3e7165ddbc446",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M08",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/08_chemoinformatics.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.324,
+      "log_sha256": "6f85de46114cf4372ce6c98ffdf648f2ac033d718b539eaf37f7746b7fb1224f",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M09",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/09_candidate_gate.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.068,
+      "log_sha256": "dfe358f6d4c4879e1c3cfde5f3d31fdc142ce872eee0c3807dffb6c5b61bfa38",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M10A",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/10a_build_dynamics_jobs.py"
+      ],
+      "returncode": 0,
+      "status": "SKIP",
+      "runtime_seconds": 0.072,
+      "log_sha256": "d863c392b061a798e08b4120da298fc4fc2b88ca9c91a780e7139ff26fdb42b5",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M10B",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/10b_dynamics_preflight.py"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.476,
+      "log_sha256": "20339cdce0d89ca26a9fe52ecc542f902f07fa36bd874d635e0aeb56eab18d23"
+    },
+    {
+      "module": "M10C",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/10c_extract_selected_pose.py",
+        "--manifest",
+        "/tmp/p2d-fixture/work/dynamics/fixture_job_manifest.tsv",
+        "--output-root",
+        "/tmp/p2d-fixture/work/dynamics/test_fixture",
+        "--log",
+        "/tmp/p2d-fixture/logs/M10C_pose_extraction_fixture.log"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 0.348,
+      "log_sha256": "40accc99d995f9afc5d9a52cb9d548511c651bbadb4df5df78807094dddbfacf",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M11",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/11_parameterize_system.py",
+        "--manifest",
+        "/tmp/p2d-fixture/work/dynamics/test_fixture/pose_extraction_manifest.tsv",
+        "--output-root",
+        "/tmp/p2d-fixture/work/dynamics_artifacts/parameterized_fixture",
+        "--log",
+        "/tmp/p2d-fixture/logs/M11_parameterization_fixture.log"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 5.398,
+      "log_sha256": "636aeb03b44c8eddd1b8b96bf72e56e1757af825448f7996b7d6ad03f7bc7bc0",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M12",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/12_solvate_minimize.py",
+        "--manifest",
+        "/tmp/p2d-fixture/work/dynamics_artifacts/parameterized_fixture/parameterization_manifest.tsv",
+        "--output-root",
+        "/tmp/p2d-fixture/work/dynamics_artifacts/minimized_fixture",
+        "--log",
+        "/tmp/p2d-fixture/logs/M12_minimization_fixture.log"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 51.545,
+      "log_sha256": "082bfe12e313067b47244f7e533eeee97f835c0c294c139126476853a9bcfbf0",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M13",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/13_equilibrate.py",
+        "--manifest",
+        "/tmp/p2d-fixture/work/dynamics_artifacts/minimized_fixture/minimization_manifest.tsv",
+        "--output-root",
+        "/tmp/p2d-fixture/work/dynamics_artifacts/equilibrated_fixture",
+        "--log",
+        "/tmp/p2d-fixture/logs/M13_equilibration_fixture.log"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 271.721,
+      "log_sha256": "08370408cead76235aa506064122ba83b0b98f5132d09188007250279bd3a9da",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M14",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/14_production_md.py",
+        "--manifest",
+        "/tmp/p2d-fixture/work/dynamics_artifacts/equilibrated_fixture/equilibration_manifest.tsv",
+        "--output-root",
+        "/tmp/p2d-fixture/work/dynamics_artifacts/production_fixture",
+        "--log",
+        "/tmp/p2d-fixture/logs/M14_production_md_fixture.log",
+        "--profile",
+        "fixture"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 136.966,
+      "log_sha256": "db3cc74b52226cd2c793b37b962ed16cb9ba18fe9282da30410f3f0d8f7cdd24",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M15",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/15_preprocess_trajectory.py",
+        "--profile",
+        "fixture"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 5.19,
+      "log_sha256": "959fe0707a889b7c7b746f9c4be55799834735e973ec8396e1e3cabb357464fc",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M16",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/16_analyze_trajectory.py",
+        "--profile",
+        "fixture"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 5.248,
+      "log_sha256": "48a49e8c5990c49394c07710af9bd336cd87578c73602cd3041855c46d2c7a54",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M17",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/17_binding_energetics.py",
+        "--profile",
+        "fixture"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 127.072,
+      "log_sha256": "829f6642578db62e210fce5253eca33fede1874cff3fef0e5ffe7c839517f3ac",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M18",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/18_essential_dynamics.py",
+        "--profile",
+        "fixture"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 2.143,
+      "log_sha256": "63a3486b69492de9df527976891006913722fda7d59bb46f2447376bd15b9d33",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M19",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/19_free_energy_landscape.py",
+        "--profile",
+        "fixture"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 2.034,
+      "log_sha256": "31f1d44a6de6b198919d96a095670ffc3b1fad402e3df843f4c1debb14b57941",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M20",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/20_interaction_persistence.py",
+        "--profile",
+        "fixture"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 21.799,
+      "log_sha256": "4f8fdf62e3bc72c4142eac01be6bb5f7a0acd2025ef14cc5144656ebca387cfa",
+      "qc_returncode": 0
+    },
+    {
+      "module": "M21",
+      "command": [
+        "/opt/conda/bin/python",
+        "/tmp/p2d-fixture/scripts/21_reproducibility_bundle.py",
+        "--profile",
+        "fixture"
+      ],
+      "returncode": 0,
+      "status": "PASS",
+      "runtime_seconds": 30.844,
+      "log_sha256": "374e52225f139ab7eb51c8adc9f8ca9b4eee0658fb1f136a82322657ab24381d",
+      "qc_returncode": 0
+    }
+  ],
+  "source_hashes": {
+    "scripts/run_pipeline.py": "298a2829356d72dfff39d0286d66a6604ddccd7025a224d5f2301e4e023485ea",
+    "scripts/10b_dynamics_preflight.py": "95d0b11f75ee015d6ba37c5468df7dadd35395685415bd9bdf95a4b1a3915f59",
+    "scripts/01_init_project.py": "0f91433fad126767dc574638c726fa2a2790e5fbfa3c8d0062659a9237721225",
+    "scripts/05_engine_preflight.py": "eb1d10bf73d31d64b12a717c5528aac5400d2c2eecbb424378c11efa74d4236c",
+    "scripts/16_analyze_trajectory.py": "ba99de65df9b00d54d43d5d41dcbe2255e081b1176a064bf57eeb106eecef25a",
+    "scripts/19_free_energy_landscape.py": "66c042cb3f416f3e4132c7e68eed21573accc7a2aae3a7366d8daa7a8e379648",
+    "scripts/20_interaction_persistence.py": "b3d3aad95647842cffd5a229d4165f648026573c32013619889f3a5e08e61fc8",
+    "scripts/04_build_job_matrix.py": "966395b33704e2074e10c58d5881c42555ffd0089cc416950915e15f39200ce2",
+    "scripts/02_normalize_inputs.py": "b7031df5f7e04081725d21f3046b61f4ec6b84a8fa6e82883074b506d7b4d952",
+    "scripts/run_pipeline.sh": "dbc5b92390be9cba5b55c66d7fe868adb194931bda545e38ba42f07ddabb8110",
+    "scripts/10c_extract_selected_pose.py": "388a739b839cc90a7a58fed3606a278c6a609eae3afa4795b65e057bcd494558",
+    "scripts/check_m05_stack.sh": "68999c0900be10ee6da39eb038fe06ae434e7788056a596a9deac943d31a90bc",
+    "scripts/05_prepare_inputs.py": "16cfeeaea637b5fcb7c66429d3139e5bd88e1ed8e70cded4a2e7235e05a9d570",
+    "scripts/12_solvate_minimize.py": "7426c5ad373921bbfafe886c57c6eb9cd8b1df7916d1816c7db1e8a52b211685",
+    "scripts/17_binding_energetics.py": "76e1cbbb61d2589ec295b2069ea6f73d66039a12d2712f46dfd4bb250217ff58",
+    "scripts/06_parse_screening.py": "0adcbac4c2ef507ff950a6845dc85f092ef6c22649919b59d135bc91eccd4330",
+    "scripts/10a_build_dynamics_jobs.py": "fb739a17f178d619e1f12b6feb5c1151b31dc396ca71f891e7a38b664be82720",
+    "scripts/validate_inputs.py": "b8534037fad3eb455cc5c6c02cec2356b10fee6de8336250ccff2d48b4d0b23e",
+    "scripts/09_candidate_gate.py": "249d34f64f47a0a8994605151bcb1d80d384038e99e290e63217fc7343ea6710",
+    "scripts/p2d_analysis.py": "369ed0041a9cda9a239f1f3734d02b0a38eefc0d5123eb201cc30c1e3c7fef3c",
+    "scripts/08_chemoinformatics.py": "26cf312819afab8e962b8857a1d56fad17ba67d320f304ac38d05012ae8c66af",
+    "scripts/14_production_md.py": "50059046c448e48197e0d80bd35cb3c146b6294ddd71ec99a21e0fcc01a9c965",
+    "scripts/11_parameterize_system.py": "4058977b57e03789aa01b57bec52559de31e4f020907295a31e24a11337b317f",
+    "scripts/p2d_steps.py": "651c125c8f3f581eeb9b8a59ab27ab14166375c8c2f49c104b82bfd103340785",
+    "scripts/setup.py": "86cba05436c8c7dc1d4fd6fc779b98ad97bef952b15a615092187219b9f8f63e",
+    "scripts/21_reproducibility_bundle.py": "60f0fdfaffef6158b57d9e266c05eeb2855b85e3dd9f680ac961fd861ea0e856",
+    "scripts/p2d_config.py": "cebd479a92fb8f60773fff890e55d4e7b4642140fa78c311e7bc09a5dd45b156",
+    "scripts/update_status.py": "9bbfcf5a60a7e740e5724bb667e5d1f797a52488f9b17302fd31d9bc7e43f76d",
+    "scripts/build_manuscript_docx.py": "7c18b969de5dc170ee40825abe6750e90a3215be8960280a1d15adcca416c195",
+    "scripts/07_rank_candidates.py": "2d7afcdd8e8a359ba51bf98afc39aca05adb9793ad1d6a0b8fb1dc2b904fb751",
+    "scripts/13_equilibrate.py": "f94a8aafbcd8d9d5310d9ed5c01dbd496eadc8574702aad0b610e47906766ae9",
+    "scripts/03_map_pockets.py": "157c15c5c26b757a070a313d7af4ee6d8e7a7e44284a34fab3ad81d2d8cdfbb9",
+    "scripts/18_essential_dynamics.py": "6eb763c241d914a47e0ba47e5c44bdf46c96e4afd324d8dcac32ecf730911812",
+    "scripts/05c_run_screening.py": "09d263068282dc53adeeff2dde25ee691ab2f9ef998aa1dc0d492004829a940c",
+    "scripts/15_preprocess_trajectory.py": "b0db2d186d5797114e674f3bab88181917e5a5f96daeac87e193766ff992c612",
+    "scripts/validation/adk/prepare.py": "f28cc748e317b4dd2377e6017c89452c6f20ae4ad5b06512b7f76a60dfd0c754",
+    "scripts/validation/adk/fetch.py": "3cbcad12ffe306c78c28c4bcdf9cf804bd2b11ba3891c552188350ad0ef3d60f",
+    "scripts/validation/adk/dock.py": "8014badd8c15b080b0fff459c7ed686df8fbac9bc9b725b7feaeb59362ed4ba9",
+    "scripts/validation/adk/fixture_figures.py": "5eb19395471da536ae9faccf7f2c979d08142e04a2b865be3a2818ab6658d76e",
+    "scripts/validation/adk/plot_summary.py": "be8838c8d5805ee1745a0a81eaed30ee91fc3915c746ff8573f90167b67ac69d",
+    "scripts/validation/adk/rmsd.py": "ce6b38a93074907d745257fcf9da41d6659f11f82044a02c15079ea20749294f",
+    "scripts/validation/adk/analyze.py": "89769b689eedc195a0eff248727044b380ac8c348a5348b085efbb3139c38c28",
+    "scripts/validation/evolution/map_conservation.py": "29b58fb85ab06641112c4ef64e46570b2d83c4bdd1f2f147586b9b27d7b6e0b4",
+    "scripts/validation/evolution/prepare_sequences.py": "6afebb8946802d58e1fbf0e470c51ce6de8369d50a216a64560f3418a39be3d4",
+    "scripts/validation/evolution/build_reference_msa.py": "3c2c71436526876a765d4361ad1339fe3415fc42e3cade6d2417370d824be0e4",
+    "scripts/validation/evolution/plot_conservation.py": "3fe26d1412c058cae481ba0488632009e80d71a2ed618b74291b3b6d99b31d19",
+    "scripts/validation/adk_multi/prepare.py": "640495ab51167af7ac9ec67c4fbe5be848aa3ec6e85c9e38d131055a90cfeef8",
+    "scripts/validation/adk_multi/structure_analysis.py": "6fbab2799e413bd2604878c955c74fc685d297b52558b72b57bcbf1a1367b876",
+    "scripts/validation/adk_multi/fetch.py": "c17a7104e822047b7850f7777c06df91ecd975620b56e602c052a31e629f3688",
+    "scripts/validation/adk_multi/dock.py": "1b898d25aea3d807aff03c8c3d18eee60be2ef0a3be99b6bdaf120d07378680e",
+    "scripts/validation/adk_multi/make_pose_figure.py": "f6843e8cddab864c6728e82de4f5beaf10ae6735fe3ecaac5ce1a7b48f19a642",
+    "scripts/validation/adk_multi/analyze.py": "c186c14ea21068687d17db2c1f58d46b161c38421b6258ec408795b3b07dca5d",
+    "config/chemoinformatics.yaml": "79d08bd43c9de0faf508df9c9db7db6d70d7e91f11d2c5f05e128b8534384258",
+    "config/environment.yml": "ff1ab66f6f4577d9e01331e38c23133736d9a81dbda3764800fdaa5bf58f583c",
+    "config/dynamics.yaml": "41ac88a7419f3a6974cf56f7df44c944d75eebc8c2a0698e01b57b89dccca33a",
+    "config/config.yaml": "4612021e0026ff411aa5d7c46e2337059314b183e56f94a8175b679705275f70",
+    "config/screening.yaml": "6fac0c7ba3b57ef5804c1b34064986ba9e7e702deb83523c886dc7aaa58cca7a",
+    "config/candidate_gate.yaml": "5d6f0a0c82a8ebe47441e1b0b5729920c5a4fb5821aebeadcb13fe31b40c1a65",
+    "config/ranking.yaml": "cace311a337432fd2460a7e561b2415f0029bd3180ea9cd22001490ba755d637",
+    "config/local.yaml": "4240d034a7e2cb576c4034ce2b50936fb24321a7dd09d2afed1f7cc794e8b1ca",
+    "tests/test_m08_chemoinformatics.py": "9b5e76fff3e5073d4e3c42a36330b9baa96eed5fa6343932c80b46ce39030cc0",
+    "tests/test_m01_m04_integration.py": "dae21eb1f5fe89b53cf107e6e67b770d9d7f583c304b297f37843258096fffff",
+    "tests/test_m09_candidate_gate.py": "5c73df79c7711b7a85fcd8bb4b42379b413552337ec5ea9924960bcc66b4c051",
+    "tests/test_pipeline_failures.py": "658f8ec096c1fa0f6224b6037115df67540520317278de762c0ef833f19cebef",
+    "tests/test_m13_equilibration.py": "74c54aefa35b0d8972b9bafe94c6eda728918e2f3fab55131fd8388518f7c5d6",
+    "tests/test_m10c_pose_extraction.py": "6de4fc67fdd7c2ad840487ac13e14c810688241599cffb6ffaad76ff4206c9dc",
+    "tests/test_m15_trajectory.py": "5a4acd344ea482500ee47f3cfb0cbe150cf972d8526622e0b20dd59c240354ec",
+    "tests/test_m11_parameterization.py": "f140a25c4e08c3fd1082a41ddca216ad38b075abc5c26fdcd5e53c90c4d7dc23",
+    "tests/test_m12_minimization.py": "343f5b0683ad08fbd4168facdfe281173d900798e977853e5a24a23bf03f95a3",
+    "tests/test_m10a_dynamics_jobs.py": "31b06a2ade4988393a4ce203861186f9851212924f1680e5dc3eb05378fd062d",
+    "tests/test_m14_resume_integration.py": "682936ce9ce61b0aad6fa5ae84a1590714f3b00630a4081cf1d4fb6ca46d5a2a",
+    "tests/test_m14_production_md.py": "df595cbe2b1d94d85ecc6d0a69c4d7fec9a70eaf18decc33ce31799b8e1749bf",
+    "tests/test_m06_parsing.py": "c8f4642bb8c43242c6caf8577f4237df5ee09913bd19f39ea82e6fbe6629e491",
+    "tests/test_portability.py": "784f10f48ee536a02deb365a5b9fc5341989cb53fce2cf00b7f1a2ff9ae32bde",
+    "tests/test_m07_ranking.py": "ab593ae6bd3a3ad447fb5905d17f035fbd6a76b16a6fa22e2a71f869f3fac23f",
+    "tests/test_analysis_modules.py": "c4aab3673caa159b821f65f6c8387262d1f74c2e43bea53d28bda1425cd4f0dc",
+    "tests/test_core_regressions.py": "64516390a59101d652dc754d92d3c95c554bdbcc16dee75faab8ec3c7906a632"
+  },
+  "fixture_branch": "Committed ethanol fixture bypasses candidate promotion only at M10C; production thresholds unchanged.",
+  "status": "PASS",
+  "completed_modules": 25,
+  "completed_git_commit": "24fc5853c4eb24285fdd0b66415f53b8097a5534"
+}

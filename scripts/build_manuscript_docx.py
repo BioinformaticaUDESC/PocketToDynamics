@@ -44,7 +44,7 @@ def inline(p,text):
 def table(lines):
  rows=[[c.strip() for c in l.strip().strip('|').split('|')] for l in lines];rows=[r for r in rows if not all(re.fullmatch(r':?-+:?',x) for x in r)]
  t=doc.add_table(rows=0,cols=len(rows[0]));t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False
- widths=([1.6,2.5,2.7] if len(rows[0])==3 else [6.8/len(rows[0])]*len(rows[0]))
+ widths=([0.85,5.95] if len(rows[0])==2 else ([1.6,2.5,2.7] if len(rows[0])==3 else [6.8/len(rows[0])]*len(rows[0])))
  for col,w in zip(t.columns,widths):col.width=Inches(w)
  for i,row in enumerate(rows):
   cells=t.add_row().cells
@@ -58,8 +58,8 @@ def table(lines):
     e=OxmlElement('w:'+side);e.set(qn('w:val'),'nil');b.append(e)
    pr.append(b)
    if i==0:sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'E6E6E6');pr.append(sh)
-   pp=c.paragraphs[0];pp.paragraph_format.space_after=Pt(4);pp.paragraph_format.space_before=Pt(4);inline(pp,txt)
-   for r in pp.runs:r.font.size=Pt(12);r.bold=i==0
+   pp=c.paragraphs[0];pp.paragraph_format.space_after=Pt(4);pp.paragraph_format.space_before=Pt(4);pp.paragraph_format.line_spacing=1.05;inline(pp,txt)
+   for r in pp.runs:r.font.size=Pt(10);r.bold=i==0
  doc.add_paragraph().paragraph_format.space_after=Pt(0)
 lines=a.source.read_text().splitlines();i=0;pending_image=None;in_references=False;code_paragraph_ids=set()
 while i<len(lines):
@@ -97,10 +97,10 @@ while i<len(lines):
   else:
    numbered=re.match(r'^(\d+(?:\.\d+)*)\.\s+(.*)$',text)
    heading=(numbered.group(1)+'  '+numbered.group(2)) if numbered else text
-   heading=re.sub(r'(?<!\d)[/:–—-]|[/:–—-](?!\d)',' ',heading)
    pp=doc.add_paragraph(heading,style=f'Heading {min(level-1,3)}')
   continue
  pp=doc.add_paragraph();inline(pp,l.strip('*') if l.startswith('*') and l.endswith('*') else l)
+ if l.startswith('**Table '):pp.paragraph_format.keep_with_next=True
 # Apply explicit typography so Word themes cannot recolor headings or body text.
 reference_started=False
 for pp in doc.paragraphs:

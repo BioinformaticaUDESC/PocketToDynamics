@@ -10,12 +10,18 @@ retain their own licenses.
 
 ## Install from a fresh clone (Linux x86-64)
 
+Prerequisites for the host route: Linux x86-64, administrator access for system
+packages, and an installed Conda client (see the official
+[Miniconda installation instructions](https://www.anaconda.com/docs/getting-started/miniconda/install)).
+The container route instead requires Docker. Neither route downloads user data
+or runs the 100 ns production profile during installation.
+
 ```bash
-git clone https://github.com/BioinformaticaUDESC/PocketToDynamics.git
-cd PocketToDynamics
-# Use the reviewed revision branch/tag when available; record git rev-parse HEAD.
 sudo apt-get update
 sudo apt-get install -y concavity autodock-vina openbabel git
+git clone --branch revision/frontiers-2029481 https://github.com/BioinformaticaUDESC/PocketToDynamics.git
+cd PocketToDynamics
+git rev-parse HEAD
 conda env create --prefix "$HOME/.conda/envs/pocket2dynamics" -f config/environment.yml
 # Direct prefix avoids a missing-completion-script issue in GROMACS 2026.3 activation.
 export PATH="$HOME/.conda/envs/pocket2dynamics/bin:$PATH"
